@@ -1,4 +1,3 @@
-# Sistema de Control de Rescate Animal 
 
 # Sistema de Control de Rescate Animal
 
