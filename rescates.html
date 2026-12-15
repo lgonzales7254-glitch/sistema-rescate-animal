@@ -4,71 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casos Registrados - Sistema de Control de Rescate y Adopción</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción" width="80" height="80">
-        <h1>Sistema de Control de Rescate y Adopción</h1>
-        <nav aria-label="Menú principal">
-            <ul>
-                <li><a href="index.html">Inicio (Dashboard)</a></li>
-                <li><a href="reportar.html">Reportar Rescate</a></li>
-                <li><a href="rescates.html">Casos Registrados</a></li>
-            </ul>
-        </nav>
-         </header>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="brand">
+                <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate" width="60" height="60">
+                <h1>Sistema de Control de Rescate y Adopción</h1>
+            </div>
+            <nav class="main-nav" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio (Dashboard)</a></li>
+                    <li><a href="reportar.html">Reportar Rescate</a></li>
+                    <li><a href="rescates.html" class="active">Casos Registrados</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-    <main>
+    <main class="container">
         <section>
-            <h2>Listado de Casos Registrados</h2>
-            <p>Registro oficial de animales ingresados al sistema de control y seguimiento.</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                <h2>Listado General de Casos Registrados</h2>
+                <a href="reportar.html" class="btn btn-primary">+ Nuevo Rescate</a>
+            </div>
 
-            <article>
-                <h3>Tabla de Control de Rescates</h3>
-                <table>
-                    <caption>Historial de animales rescatados y estado de urgencia</caption>
+            <div class="table-responsive">
+                <table class="data-table">
                     <thead>
                         <tr>
-                            <th scope="col">ID</th>
-                            <th scope="col">Título / Nombre Provisional</th>
-                            <th scope="col">Categoría</th>
-                            <th scope="col">Urgencia Médica</th>
-                            <th scope="col">Descripción del Estado</th>
-                            <th scope="col">Estado Actual</th>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Urgencia</th>
+                            <th>Estado Actual</th>
+                            <th>Acción</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>001</td>
-                            <td>Caso #01 - Max</td>
+                            <td>#01</td>
+                            <td>Max</td>
                             <td>Perros</td>
-                            <td>Alta</td>
-                            <td>Encontrado en vía principal con fractura en extremidad posterior.</td>
+                            <td><span class="badge badge-high">Alta</span></td>
                             <td>En cirugía veterinaria</td>
+                            <td><button type="button" class="btn btn-danger">Ver Ficha</button></td>
                         </tr>
                         <tr>
-                            <td>002</td>
-                            <td>Caso #02 - Luna</td>
+                            <td>#02</td>
+                            <td>Luna</td>
                             <td>Gatos</td>
-                            <td>Media</td>
-                            <td>Cría hallada con cuadro de deshidratación y desnutrición leve.</td>
-                            <td>En observación y dieta</td>
+                            <td><span class="badge badge-medium">Media</span></td>
+                            <td>Observación nutricional</td>
+                            <td><button type="button" class="btn btn-secondary">Ver Ficha</button></td>
                         </tr>
                         <tr>
-                            <td>003</td>
-                            <td>Caso #03 - Zarigüeya Andina</td>
+                            <td>#03</td>
+                            <td>Zarigüeya Andina</td>
                             <td>Fauna Silvestre</td>
-                            <td>Baja</td>
-                            <td>Ejemplar desorientado en zona urbana sin lesiones aparentes.</td>
-                            <td>Listo para reubicación</td>
+                            <td><span class="badge badge-low">Baja</span></td>
+                            <td>Lista para reubicación</td>
+                            <td><button type="button" class="btn btn-primary">Ver Ficha</button></td>
                         </tr>
                     </tbody>
                 </table>
-            </article>
+            </div>
         </section>
-         </main>
+    </main>
 
-    <footer>
+    <footer class="main-footer">
         <p>Contacto del Refugio: contacto@sistemarescate.org | Teléfono: (05) 269-0000</p>
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción. Todos los derechos reservados.</p>
     </footer>

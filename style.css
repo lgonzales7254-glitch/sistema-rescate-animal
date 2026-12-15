@@ -1,10 +1,10 @@
 /* ==========================================================================
-   1. CONFIGURACIÓN DEL DESIGN SYSTEM (:root y box-sizing)
+   1. DESIGN SYSTEM (:root y box-sizing)
    ========================================================================== */
 :root {
-    --color-primary: #2e7d32;       /* Verde institucional */
+    --color-primary: #2e7d32;
     --color-primary-hover: #1b5e20;
-    --color-secondary: #1565c0;     /* Azul confianza */
+    --color-secondary: #1565c0;
     --color-secondary-hover: #0d47a1;
     
     --color-success: #2e7d32;
@@ -36,16 +36,89 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .container {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 1.25rem;
+}
+
+main.container {
+    flex: 1;
 }
 
 /* ==========================================================================
-   2. COMPONENTES: BOTONES (:hover y :focus)
+   2. LAYOUT RESPONSIVO: HEADER Y NAVEGACIÓN (FLEXBOX)
+   ========================================================================== */
+.main-header {
+    background-color: var(--color-surface);
+    border-bottom: 3px solid var(--color-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.brand img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand h1 {
+    font-size: 1.35rem;
+    color: var(--color-primary);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+    border-radius: var(--radius);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.main-footer {
+    background-color: #263238;
+    color: #eceff1;
+    text-align: center;
+    padding: 1.25rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   3. COMPONENTES: BOTONES, FORMULARIOS, CARDS Y BADGES
    ========================================================================== */
 .btn {
     display: inline-block;
@@ -56,7 +129,7 @@ body {
     border-radius: var(--radius);
     cursor: pointer;
     text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease;
 }
 
 .btn:focus {
@@ -64,38 +137,28 @@ body {
     outline-offset: 2px;
 }
 
-.btn-primary {
-    background-color: var(--color-primary);
-    color: #ffffff;
-}
-.btn-primary:hover {
-    background-color: var(--color-primary-hover);
+.btn-primary { background-color: var(--color-primary); color: #fff; }
+.btn-primary:hover { background-color: var(--color-primary-hover); }
+
+.btn-secondary { background-color: var(--color-secondary); color: #fff; }
+.btn-secondary:hover { background-color: var(--color-secondary-hover); }
+
+.btn-danger { background-color: var(--color-danger); color: #fff; }
+.btn-danger:hover { background-color: var(--color-danger-hover); }
+
+/* Formularios */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
 }
 
-.btn-secondary {
-    background-color: var(--color-secondary);
-    color: #ffffff;
-}
-.btn-secondary:hover {
-    background-color: var(--color-secondary-hover);
-}
-
-.btn-danger {
-    background-color: var(--color-danger);
-    color: #ffffff;
-}
-.btn-danger:hover {
-    background-color: var(--color-danger-hover);
-}
-.btn-danger:focus {
-    outline-color: rgba(198, 40, 40, 0.45);
-}
-
-/* ==========================================================================
-   3. COMPONENTES: FORMULARIOS (input y select con :focus)
-   ========================================================================== */
 .form-group {
     margin-bottom: 1rem;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
 }
 
 .form-label {
@@ -113,7 +176,6 @@ body {
     background-color: var(--color-surface);
     border: 1.5px solid var(--color-border);
     border-radius: var(--radius);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control:focus {
@@ -122,9 +184,7 @@ body {
     box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
 }
 
-/* ==========================================================================
-   4. COMPONENTES: TARJETAS (Cards con box-shadow y bordes redondeados)
-   ========================================================================== */
+/* Tarjetas (CSS Grid) */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -151,9 +211,7 @@ body {
     padding-bottom: 0.5rem;
 }
 
-/* ==========================================================================
-   5. COMPONENTES: ALERTAS / BADGES (Urgencia Alta, Media, Baja)
-   ========================================================================== */
+/* Badges */
 .badge {
     display: inline-block;
     padding: 0.25rem 0.75rem;
@@ -163,24 +221,76 @@ body {
     text-transform: uppercase;
 }
 
-.badge-high {
-    background-color: var(--color-danger-bg);
-    color: var(--color-danger);
+.badge-high { background-color: var(--color-danger-bg); color: var(--color-danger); }
+.badge-medium { background-color: var(--color-warning-bg); color: var(--color-warning); }
+.badge-low { background-color: var(--color-success-bg); color: var(--color-success); }
+
+/* Tablas Responsivas */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
 }
 
-.badge-medium {
-    background-color: var(--color-warning-bg);
-    color: var(--color-warning);
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
 }
 
-.badge-low {
-    background-color: var(--color-success-bg);
-    color: var(--color-success);
+.data-table th,
+.data-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
 }
 
-@media (max-width: 600px) {
+.data-table th {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.data-table tr:hover {
+    background-color: #f1f8e9;
+}
+
+/* ==========================================================================
+   4. MEDIA QUERIES (TABLETS Y MÓVILES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .brand {
+        flex-direction: column;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .main-nav a {
+        width: 100%;
+        text-align: center;
+    }
+
     .btn {
         width: 100%;
-        margin-bottom: 0.5rem;
+        text-align: center;
     }
 }

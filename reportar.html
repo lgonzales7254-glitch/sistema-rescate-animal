@@ -4,78 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportar Rescate - Sistema de Control de Rescate y Adopción</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción" width="80" height="80">
-        <h1>Sistema de Control de Rescate y Adopción</h1>
-        <nav aria-label="Menú principal">
-            <ul>
-                <li><a href="index.html">Inicio (Dashboard)</a></li>
-                <li><a href="reportar.html">Reportar Rescate</a></li>
-                <li><a href="rescates.html">Casos Registrados</a></li>
-            </ul>
-             </nav>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="brand">
+                <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate" width="60" height="60">
+                <h1>Sistema de Control de Rescate y Adopción</h1>
+            </div>
+            <nav class="main-nav" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio (Dashboard)</a></li>
+                    <li><a href="reportar.html" class="active">Reportar Rescate</a></li>
+                    <li><a href="rescates.html">Casos Registrados</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section>
-            <h2>Ingreso de Nuevo Animal Rescatado</h2>
-            <p>Complete el formulario con los datos iniciales del rescate para asignar atención veterinaria.</p>
+    <main class="container">
+        <section class="card">
+            <h2>Formulario de Registro de Rescate Animal</h2>
+            <p>Complete los datos del ejemplar encontrado para asignar atención veterinaria inmediata.</p>
 
-            <article>
-                <h3>Ficha de Registro de Caso</h3>
-                <form action="rescates.html" method="get">
-                    <fieldset>
-                        <legend>Identificación y Categoría</legend>
+            <form action="#" method="post" class="form-grid">
+                <div class="form-group">
+                    <label for="nombre-animal" class="form-label">Nombre o Identificador</label>
+                    <input type="text" id="nombre-animal" class="form-control" placeholder="Ej. Toby" required>
+                </div>
 
-                        <label for="titulo_caso">Título del caso o nombre provisional:</label><br>
-                        <input type="text" id="titulo_caso" name="titulo_caso" required minlength="3" placeholder="Ej. Caso #04 - Cachorro Toby"><br><br>
+                <div class="form-group">
+                    <label for="categoria" class="form-label">Categoría del Animal</label>
+                    <select id="categoria" class="form-control" required>
+                        <option value="">Seleccione una categoría...</option>
+                        <option value="perros">Perros</option>
+                        <option value="gatos">Gatos</option>
+                        <option value="fauna">Fauna Silvestre</option>
+                    </select>
+                </div>
 
-                        <label for="categoria">Categoría del animal:</label><br>
-                        <select id="categoria" name="categoria" required>
-                            <option value="">-- Seleccione una categoría --</option>
-                            <option value="perros">Perros</option>
-                            <option value="gatos">Gatos</option>
-                            <option value="fauna_silvestre">Fauna Silvestre</option>
-                        </select><br><br>
+                <div class="form-group">
+                    <label for="urgencia" class="form-label">Nivel de Urgencia</label>
+                    <select id="urgencia" class="form-control" required>
+                        <option value="alta">Alta (Emergencia Médica)</option>
+                        <option value="media">Media (Observación)</option>
+                        <option value="baja">Baja (Adopción / Reubicación)</option>
+                    </select>
+                </div>
 
-                        <label for="fecha_rescate">Fecha del rescate:</label><br>
-                        <input type="date" id="fecha_rescate" name="fecha_rescate" required>
-                    </fieldset>
-                    <br>
+                <div class="form-group">
+                    <label for="ubicacion" class="form-label">Sector / Ubicación del Hallazgo</label>
+                    <input type="text" id="ubicacion" class="form-control" placeholder="Ej. Av. Principal, Chone" required>
+                </div>
 
-                    <fieldset>
-                        <legend>Nivel de Urgencia Médica</legend>
-                        <p>Seleccione la prioridad de atención veterinaria:</p>
-                         <input type="radio" id="urgencia_alta" name="urgencia" value="Alta" required>
-                        <label for="urgencia_alta">Alta (Riesgo vital / Heridas graves)</label><br>
+                <div class="form-group full-width">
+                    <label for="descripcion" class="form-label">Diagnóstico Preliminar y Observaciones</label>
+                    <textarea id="descripcion" rows="4" class="form-control" placeholder="Describa el estado físico del animal..."></textarea>
+                </div>
 
-                        <input type="radio" id="urgencia_media" name="urgencia" value="Media">
-                        <label for="urgencia_media">Media (Requiere revisión pronta / Desnutrición)</label><br>
-
-                        <input type="radio" id="urgencia_baja" name="urgencia" value="Baja">
-                        <label for="urgencia_baja">Baja (Estable / Control preventivo)</label>
-                    </fieldset>
-                    <br>
-
-                    <fieldset>
-                        <legend>Detalle del Hallazgo</legend>
-                        <label for="descripcion">Descripción detallada del estado en que se encontró:</label><br>
-                        <textarea id="descripcion" name="descripcion" rows="5" cols="50" required minlength="10" placeholder="Describa lesiones visibles, comportamiento, ubicación exacta y condiciones del entorno..."></textarea>
-                    </fieldset>
-                    <br>
-
-                    <button type="submit">Guardar Registro de Rescate</button>
-                    <button type="reset">Limpiar Campos</button>
-                </form>
-            </article>
+                <div class="form-group full-width">
+                    <button type="submit" class="btn btn-primary">Guardar Registro</button>
+                    <a href="index.html" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
         </section>
     </main>
 
-    <footer>
+    <footer class="main-footer">
         <p>Contacto del Refugio: contacto@sistemarescate.org | Teléfono: (05) 269-0000</p>
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción. Todos los derechos reservados.</p>
-           </footer>
+    </footer>
 </body>
 </html>

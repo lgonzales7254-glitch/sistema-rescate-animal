@@ -7,99 +7,69 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="container">
-        <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate y Adopción" width="80" height="80">
-        <h1>Sistema de Control de Rescate y Adopción</h1>
-        <nav aria-label="Menú principal">
-            <ul>
-                <li><a href="index.html">Inicio (Dashboard)</a></li>
-                <li><a href="reportar.html">Reportar Rescate</a></li>
-                <li><a href="rescates.html">Casos Registrados</a></li>
-            </ul>
-        </nav>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="brand">
+                <img src="assets/img/logo.jpg" alt="Logo del Sistema de Rescate" width="60" height="60">
+                <h1>Sistema de Control de Rescate y Adopción</h1>
+            </div>
+            <nav class="main-nav" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html" class="active">Inicio (Dashboard)</a></li>
+                    <li><a href="reportar.html">Reportar Rescate</a></li>
+                    <li><a href="rescates.html">Casos Registrados</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main class="container">
-        <section>
+        <section class="card" style="margin-bottom: 1.5rem;">
             <h2>Bienvenido al Panel Principal del Refugio</h2>
             <p>Plataforma centralizada para la gestión, seguimiento médico y proceso de adopción de animales rescatados.</p>
+            <div>
+                <a href="reportar.html" class="btn btn-primary">Nuevo Reporte de Rescate</a>
+                <a href="rescates.html" class="btn btn-secondary">Ver Tabla Completa</a>
+            </div>
         </section>
 
         <section>
-            <h2>Librería de Componentes UI (Design System)</h2>
-
-            <article class="card" style="margin-bottom: 1.5rem;">
-                <h3>1. Botones de Acción</h3>
-                <div>
-                    <button type="button" class="btn btn-primary">Guardar Rescate (Primario)</button>
-                    <button type="button" class="btn btn-secondary">Consultar Ficha (Secundario)</button>
-                    <button type="button" class="btn btn-danger">Alerta Crítica (Peligro)</button>
-                </div>
-            </article>
-
-            <article class="card" style="margin-bottom: 1.5rem;">
-                <h3>2. Alertas de Urgencia (Badges)</h3>
-                <div>
-                    <span class="badge badge-high">Urgencia Alta</span>
-                    <span class="badge badge-medium">Urgencia Media</span>
-                    <span class="badge badge-low">Urgencia Baja</span>
-                </div>
-            </article>
-
-            <article class="card" style="margin-bottom: 1.5rem;">
-                <h3>3. Componentes de Formulario</h3>
-                <form>
-                    <div class="form-group">
-                        <label for="busqueda-caso" class="form-label">Nombre o Código del Caso</label>
-                        <input type="text" id="busqueda-caso" class="form-control" placeholder="Ej. Caso #01 - Max">
-                    </div>
-                    <div class="form-group">
-                        <label for="filtro-categoria" class="form-label">Categoría del Animal</label>
-                        <select id="filtro-categoria" class="form-control">
-                            <option value="perros">Perros</option>
-                            <option value="gatos">Gatos</option>
-                            <option value="fauna">Fauna Silvestre</option>
-                        </select>
-                    </div>
-                </form>
-            </article>
-
-            <h3>4. Tarjetas de Casos Registrados (Cards)</h3>
+            <h2>Resumen de Casos Activos</h2>
             <div class="cards-grid">
                 <article class="card">
                     <div class="card-header">
-                        <h4>Caso #01 - Max</h4>
+                        <h3>Caso #01 - Max</h3>
                         <span class="badge badge-high">Alta</span>
                     </div>
                     <p><strong>Categoría:</strong> Perros</p>
                     <p>Encontrado en vía principal con fractura en extremidad posterior. En cirugía veterinaria.</p>
-                    <button type="button" class="btn btn-danger">Atención Urgente</button>
+                    <a href="rescates.html" class="btn btn-danger">Atención Urgente</a>
                 </article>
 
                 <article class="card">
                     <div class="card-header">
-                        <h4>Caso #02 - Luna</h4>
+                        <h3>Caso #02 - Luna</h3>
                         <span class="badge badge-medium">Media</span>
                     </div>
                     <p><strong>Categoría:</strong> Gatos</p>
                     <p>Cría hallada con cuadro de deshidratación y desnutrición leve. En observación y dieta.</p>
-                    <button type="button" class="btn btn-secondary">Ver Seguimiento</button>
+                    <a href="rescates.html" class="btn btn-secondary">Ver Seguimiento</a>
                 </article>
 
                 <article class="card">
                     <div class="card-header">
-                        <h4>Caso #03 - Zarigüeya Andina</h4>
+                        <h3>Caso #03 - Zarigüeya Andina</h3>
                         <span class="badge badge-low">Baja</span>
                     </div>
                     <p><strong>Categoría:</strong> Fauna Silvestre</p>
                     <p>Ejemplar desorientado en zona urbana sin lesiones aparentes. Listo para reubicación.</p>
-                    <button type="button" class="btn btn-primary">Gestionar Alta</button>
+                    <a href="rescates.html" class="btn btn-primary">Gestionar Alta</a>
                 </article>
             </div>
         </section>
     </main>
 
-    <footer class="container">
+    <footer class="main-footer">
         <p>Contacto del Refugio: contacto@sistemarescate.org | Teléfono: (05) 269-0000</p>
         <p>&copy; 2026 Sistema de Control de Rescate y Adopción. Todos los derechos reservados.</p>
     </footer>
