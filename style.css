@@ -1,0 +1,186 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN DEL DESIGN SYSTEM (:root y box-sizing)
+   ========================================================================== */
+:root {
+    --color-primary: #2e7d32;       /* Verde institucional */
+    --color-primary-hover: #1b5e20;
+    --color-secondary: #1565c0;     /* Azul confianza */
+    --color-secondary-hover: #0d47a1;
+    
+    --color-success: #2e7d32;
+    --color-success-bg: #e8f5e9;
+    --color-warning: #f57c00;
+    --color-warning-bg: #fff3e0;
+    --color-danger: #c62828;
+    --color-danger-hover: #8e0000;
+    --color-danger-bg: #ffebee;
+
+    --color-bg: #f4f6f8;
+    --color-surface: #ffffff;
+    --color-text: #212121;
+    --color-text-muted: #616161;
+    --color-border: #cfd8dc;
+
+    --font-base: 'Segoe UI', Roboto, Arial, sans-serif;
+    --radius: 8px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* ==========================================================================
+   2. COMPONENTES: BOTONES (:hover y :focus)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:focus {
+    outline: 3px solid rgba(46, 125, 50, 0.45);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: #ffffff;
+}
+.btn-secondary:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: #ffffff;
+}
+.btn-danger:hover {
+    background-color: var(--color-danger-hover);
+}
+.btn-danger:focus {
+    outline-color: rgba(198, 40, 40, 0.45);
+}
+
+/* ==========================================================================
+   3. COMPONENTES: FORMULARIOS (input y select con :focus)
+   ========================================================================== */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+}
+
+/* ==========================================================================
+   4. COMPONENTES: TARJETAS (Cards con box-shadow y bordes redondeados)
+   ========================================================================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   5. COMPONENTES: ALERTAS / BADGES (Urgencia Alta, Media, Baja)
+   ========================================================================== */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.badge-high {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.badge-medium {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+.badge-low {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+@media (max-width: 600px) {
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
